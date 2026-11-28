@@ -1,0 +1,211 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelier AI | Trang sức &amp; thời trang</title><meta name="description" content="Khám phá trang sức, thời trang và phòng thử đồ Atelier AI."><link rel="stylesheet" href="/style.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+
+<a class="skip-link" href="#shop">Đến bộ sưu tập</a>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Atelier AI, trang chủ">ATELIER<span> / AI</span></a>
+  <nav aria-label="Điều hướng">
+    <a href="#shop" data-collection="all">Bộ sưu tập</a>
+    <a href="#stylist">AI Stylist</a>
+    <a href="#fitting">Phòng thử</a>
+  </nav>
+  <div class="header-actions">
+    <a href="#shop" data-collection="favorites"><span aria-hidden="true">♡</span> Yêu thích</a>
+    <a href="#cart">Giỏ hàng <b id="cart-count">0</b></a>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">TRANG SỨC &amp; THỜI TRANG</p>
+      <h1 id="hero-title">Tinh tế theo <em>cách bạn.</em></h1>
+      <p>Trang sức và thời trang thanh lịch cho những dịp bạn muốn là chính mình. Khám phá bộ sưu tập được cúng cấp với chất lượng cao, từ hặt hàng ngày đến những sự kiện đặc biệt.</p>
+      <div class="hero-actions">
+        <a class="button" href="#shop" data-collection="all">Khám phá bộ sưu tập</a>
+        <a class="hero-link" href="#stylist">Tìm phong cách với AI Stylist</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="/images/editorial.jpg" width="1536" height="1024" fetchpriority="high" alt="Người mẫu đeo nhẫn vàng và bông tai giọt trong nắng">
+    </div>
+  </section>
+  <section class="editorial-highlights">
+    <div class="highlight-item">
+      <div class="highlight-number">01</div>
+      <h3>Chọn theo dịp</h3>
+      <p>Nhẫn kỳ diệu cho hẹn hò, dây chuyền thanh lịch cho công sở, bộ trang sức rực rỡ cho tiệc tối. Mỗi dịp một cách diện riêng.</p>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-number">02</div>
+      <h3>Phong cách của bạn</h3>
+      <p>Từ tối giản sang trọng đến indie mạnh mẽ, Atelier có phong cách phù hợp với tính cách bạn. Hãy để trang sức nói lên về bạn.</p>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-number">03</div>
+      <h3>Thử trước mua</h3>
+      <p>Thử trang sức trên hình ảnh hoặc qua camera realtime. Phòng thử 3D của chúng tôi giúp bạn chắc chắn trước khi quyết định.</p>
+    </div>
+  </section>
+  <section id="shop" aria-labelledby="shop-title">
+    <div class="section-head"><div><p class="eyebrow">ATELIER COLLECTION</p><h2 id="shop-title">Bộ sưu tập</h2></div><span class="muted">Sản phẩm và giá minh họa</span></div>
+    <div class="collection-tabs" aria-label="Bộ sưu tập">
+      <button type="button" data-collection="all" aria-pressed="true">Tất cả</button>
+      <button type="button" data-collection="new" aria-pressed="false">Hàng mới</button>
+      <button type="button" data-collection="best" aria-pressed="false">Bán chạy</button>
+      <button type="button" data-collection="favorites" aria-pressed="false">Yêu thích</button>
+    </div>
+    <div id="filters" class="filters" aria-label="Danh mục"></div>
+    <div class="catalog-toolbar">
+      <label class="catalog-search">Tìm sản phẩm<input id="catalog-query" type="search" placeholder="Ví dụ: nhẫn vàng, Linen"></label>
+      <label>Sắp xếp<select id="catalog-sort"><option value="">Nổi bật</option><option value="price-asc">Giá thấp đến cao</option><option value="price-desc">Giá cao đến thấp</option></select></label>
+    </div>
+    <details class="catalog-refine"><summary>Bộ lọc chi tiết</summary>
+      <div class="fields">
+        <label>Giá tối đa (₫)<input id="catalog-price" type="number" min="0" step="10000" placeholder="VD: 700000"></label>
+        <label>Màu<select id="catalog-finish"></select></label>
+        <label>Chất liệu<select id="catalog-material"></select></label>
+        <label>Kích thước<select id="catalog-size"></select></label>
+        <label>Phong cách<select id="catalog-style"></select></label>
+      </div>
+    </details>
+    <p id="catalog-results" class="muted" role="status"></p>
+    <div id="products" class="products"></div>
+    <div id="catalog-pagination" class="pagination"></div>
+  </section>
+  <section class="studio-links" aria-label="Trải nghiệm Atelier">
+    <article><p class="eyebrow">PERSONAL STYLIST</p><h2>Mặc gì cho dịp tới?</h2><p>Chia sẻ nhu cầu và ngân sách để tìm bộ phối từ danh mục Atelier.</p><a href="#stylist">Bắt đầu phối đồ</a></article>
+    <article><p class="eyebrow">FITTING ROOM</p><h2>Thử theo cách bạn.</h2><p>Lưu các món muốn xem lại và mở phòng thử khi bạn sẵn sàng.</p><a href="#fitting">Đến phòng thử</a></article>
+  </section>
+<section id="stylist" class="panel stylist" aria-labelledby="stylist-title">
+  <div class="section-head">
+    <div><p class="eyebrow">PERSONAL STYLIST</p><h2 id="stylist-title">Hôm nay bạn muốn diện gì?</h2></div>
+    <span id="stylist-mode" class="mode-label">Đang kiểm tra cấu hình</span>
+  </div>
+  <p class="muted">Kể về một dịp, phong cách hoặc ngân sách. Bạn có thể tiếp tục tinh chỉnh bộ phối qua nhiều lượt.</p>
+  <div class="stylist-layout">
+    <div class="stylist-chat">
+      <div class="chat-heading"><h3>Cuộc trò chuyện</h3><button type="button" id="stylist-reset" class="text-button">Bắt đầu lại</button></div>
+      <div id="stylist-chat" class="chat-log" role="log" aria-live="polite"></div>
+      <div id="stylist-suggestions" class="actions" aria-label="Gợi ý câu hỏi">
+        <button type="button" class="secondary" data-suggestion="Tôi muốn phối đồ đi làm tối giản.">Đi làm tối giản</button>
+        <button type="button" class="secondary" data-suggestion="Tôi cần một bộ đi hẹn hò dưới 2 triệu.">Hẹn hò dưới 2 triệu</button>
+        <button type="button" class="secondary" data-suggestion="Tôi muốn thêm trang sức cho một buổi tiệc tối.">Trang sức dự tiệc</button>
+      </div>
+      <form id="stylist-form">
+        <label>Nhu cầu của bạn<textarea name="need" required maxlength="2000" rows="3" placeholder="Ví dụ: Tôi đi hẹn hò cuối tuần, thích đồ thanh lịch và trang sức vàng."></textarea></label>
+        <details class="stylist-options"><summary>Sở thích và số đo tùy chọn</summary>
+          <div class="fields">
+            <label>Chiều cao (cm)<input name="height" type="number" min="80" max="250"></label>
+            <label>Cân nặng (kg)<input name="weight" type="number" min="15" max="350" step="0.1"></label>
+            <label>Ngân sách (VND)<input name="budget" type="number" min="0" max="100000000" step="1000"></label>
+            <label>Phong cách<select name="style"><option value="">Tùy ý</option><option>Tối giản</option><option>Sang trọng</option><option>Đi làm</option><option>Hẹn hò</option></select></label>
+            <label>Màu yêu thích<input name="color" maxlength="100" placeholder="Ví dụ: vàng champagne"></label>
+            <label>Size quần áo<select name="size"><option value="">Chưa chọn</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>
+          </div>
+        </details>
+        <label class="check"><input type="checkbox" name="consent"> Tôi đồng ý gửi nội dung, tùy chọn và tối đa ba lượt gần nhất đến Gemini khi dịch vụ đã được cấu hình.</label>
+        <button type="submit">Gợi ý phối đồ</button>
+      </form>
+      <p id="stylist-status" class="muted" role="status"></p>
+    </div>
+    <div class="outfit-board" aria-labelledby="outfit-title">
+      <h3 id="outfit-title">Bộ phối đề xuất</h3>
+      <p id="outfit-empty" class="muted">Bộ phối sẽ xuất hiện sau khi bạn gửi yêu cầu.</p>
+      <div id="recommendations" class="products"></div>
+      <div id="outfit-summary" hidden>
+        <div class="total"><span>Tổng bộ phối</span><strong id="outfit-total"></strong></div>
+        <div class="actions">
+          <button type="button" id="add-look-cart">Thêm bộ phối vào giỏ</button>
+          <button type="button" id="add-look" class="secondary" hidden>Thêm bộ gợi ý vào phòng thử</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="fitting" aria-labelledby="fitting-title">
+  <p class="eyebrow">VIRTUAL FITTING ROOM</p>
+  <h2 id="fitting-title">Phòng thử đồ</h2>
+  <p class="muted">Thêm món từ bộ sưu tập, giỏ hàng hoặc Stylist để thử trong cùng một phòng.</p>
+  <div id="fitting-list" class="chips"></div>
+  <div class="tabs" aria-label="Chế độ phòng thử">
+    <button type="button" data-mode="photo" class="active" aria-pressed="true">Thử bằng ảnh</button>
+    <button type="button" data-mode="live" aria-pressed="false">Camera realtime</button>
+  </div>
+  <div id="photo" class="panel">
+    <h3>Thử thời trang bằng ảnh</h3>
+    <p class="muted">Chọn ảnh một người đứng giữa khung. Phòng thử sẽ dùng ảnh sản phẩm trong bộ sưu tập. Bạn cũng có thể chọn ảnh riêng của món đồ đặt trên nền trống.</p>
+    <form id="photo-form">
+      <label>Sản phẩm quần áo<select id="photo-product" required></select></label>
+      <div class="fields">
+        <label>Ảnh của bạn<input id="person" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <label>Ảnh quần áo thay thế (tùy chọn)<input id="garment" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" required> Tôi có quyền sử dụng ảnh và đồng ý gửi ảnh đến dịch vụ xử lý.</label>
+      <button type="submit">Tạo ảnh thử đồ</button>
+    </form>
+    <p id="photo-status" role="status"></p>
+    <div class="photo-comparison">
+      <figure id="before-figure" hidden><img id="photo-before" alt="Ảnh gốc đã chọn"><figcaption>Ảnh gốc</figcaption></figure>
+      <figure id="result-figure" hidden><img id="photo-result" alt="Ảnh quần áo sau khi thử" hidden><figcaption>Ảnh thử đồ</figcaption></figure>
+    </div>
+    <div class="actions">
+      <a id="photo-download" class="button secondary" hidden download="atelier-photo.png">Tải ảnh thử</a>
+      <button id="photo-save" type="button" class="secondary" hidden>Lưu ảnh thử vào thư viện</button>
+      <button id="photo-clear" class="secondary" type="button" hidden>Xóa ảnh khỏi phòng thử</button>
+    </div>
+  </div>
+  <div id="live" class="panel" hidden>
+    <div class="section-head"><h3>Gương thử đồ 3D</h3><button id="mirror-toggle" type="button" class="secondary" aria-pressed="false">Toàn màn hình</button></div>
+    <p class="muted">Tám sản phẩm có mẫu 3D demo. Khi thử váy hoặc quần, đứng đủ xa để camera thấy hông và đầu gối. Camera và tracking chạy trên thiết bị.</p>
+    <div class="camera" id="camera-stage">
+      <video id="camera" playsinline muted></video><canvas id="overlay"></canvas>
+      <div id="camera-placeholder">CAMERA CHƯA BẬT</div>
+      <div id="mirror-gesture-controls" class="mirror-gesture-controls" hidden>
+        <button type="button" data-mirror-action="prev" aria-label="Món trước">‹</button>
+        <button type="button" data-mirror-action="capture" aria-label="Chụp ảnh">Chụp</button>
+        <button type="button" data-mirror-action="next" aria-label="Món tiếp">›</button>
+      </div>
+      <output id="capture-countdown" aria-live="polite" hidden></output>
+      <div id="mirror-pointer" aria-hidden="true" hidden></div>
+    </div>
+    <p id="camera-status" role="status">Camera chưa bật.</p>
+    <p id="active-product" class="muted"></p>
+    <div class="fields">
+      <label>Camera<select id="camera-facing"><option value="user">Trước (gương)</option><option value="environment">Sau</option></select></label>
+      <div>
+        <label class="check"><input type="checkbox" id="try-on-combine"> Phối nhiều món cùng lúc</label>
+        <label class="check"><input type="checkbox" id="gesture-toggle"> Dùng cử chỉ tay</label>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="camera-start">Bật camera</button><button id="camera-stop" class="secondary">Tắt camera</button>
+      <button id="gesture-start" class="secondary">Bật lớp 3D</button><button id="tracking-stop" class="secondary">Tắt lớp 3D</button>
+    </div>
+    <div class="actions">
+      <button id="prev" class="secondary">Món trước</button><button id="next" class="secondary">Món tiếp</button>
+      <button id="capture">Chụp ảnh</button><button id="live-cart" class="secondary">Thêm vào giỏ</button>
+    </div>
+    <details class="mirror-settings"><summary>Tùy chỉnh phòng thử</summary>
+      <div class="fields"><label>Chất lượng hiển thị<select id="render-quality"><option value="low">Thấp · 640 px</option><option value="medium">Vừa · 960 px</option><option value="high" selected>Cao · 1280 px</option><option value="ultra">Ultra · 1920 px</option></select></label>
+      <label>Tỉ lệ mẫu đang chọn <output id="fit-value">100%</output><input id="fit-scale" type="range" min="70" max="140" step="1" value="100"></label></div>
+      <label class="check"><input type="checkbox" id="capture-delay"> Đếm ngược 3 giây khi chụp bằng nút</label>
+      <label class="check"><input type="checkbox" id="performance-toggle"> Hiện tốc độ render và thời gian tracking</label><output id="performance" hidden>Đang chờ lớp 3D.</output>
+    </details>
+    <p class="muted">Giữ lòng bàn tay mở 0,7 giây để kích hoạt rồi vuốt ngang để đổi món. Giơ ngón cái để chụp, trỏ và chụm ngón để chọn, hoặc nắm tay để tạm dừng.</p>
+    <p id="gesture-status" class="muted" role="status">Giữ lòng bàn tay mở để kích hoạt.</p>
+    <figure id="snapshot-preview" hidden><img id="snapshot" alt="Ảnh chụp phòng thử" hidden><figcaption id="snapshot-products"></figcaption></figure>
+    <div class="actions">
+      <a id="snapshot-link" class="button secondary" hidden download="atelier-moment.jpg">Tải ảnh</a>
+      <button id="snapshot-save" type="button" class="secondary" hidden>Lưu vào thư viện</button>
+      <button id="snapshot-discard" type="button" class="text-button" hidden>Bỏ ảnh xem trước</button>
+    </div>
+    <h4>Thư viện trên thiết bị</h4>
+    <p id="gallery-status" class="muted" role="status"></p>
+    <div id="snapshots" class="snapshots"></div>
+  </div>
+</section>
+<section id="cart" class="panel"><p class="eyebrow">04 / YOUR BAG</p><h2>Giỏ hàng</h2><div id="cart-items"></div><div class="total"><b>Tổng tạm tính</b><strong id="cart-total">0 ₫</strong></div><button id="checkout">Đặt hàng demo</button><p id="checkout-status" role="status"></p></section></main>
+<dialog id="product-detail" aria-labelledby="detail-title">
+  <button id="detail-close" type="button" class="detail-close secondary" aria-label="Đóng chi tiết">×</button>
+  <div id="detail-content"></div>
+</dialog>
+<footer><a class="brand" href="#">ATELIER<span> / AI</span></a><p>Trang sức &amp; thời trang · Demo mua sắm</p><a href="#shop">Bộ sưu tập</a><a href="/admin.html">Quản trị</a></footer><div id="toast" role="status" aria-live="polite"></div><script type="module" src="/js/app.mjs"></script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Quản trị cửa hàng · Atelier AI</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css"></head>
+<body><header><a class="brand" href="/">ATELIER<span> / AI</span></a><a href="/">Về cửa hàng</a></header><main class="operations">
+<h1>Quản trị cửa hàng</h1><p>Quản lý đơn mô phỏng và số lượng còn lại theo kích thước.</p>
+<form id="login" class="panel"><label>Khóa quản trị trên máy này<input type="password" id="key" autocomplete="off" required></label><button>Mở quản trị</button></form>
+<p id="message" role="status"></p><div id="workspace" hidden><div class="actions"><button id="reload" class="secondary">Tải lại dữ liệu</button><button id="logout" class="text-button">Đăng xuất</button></div>
+<section><h2>Đơn gần đây</h2><div id="orders"></div></section><section><h2>Tồn kho</h2><div id="inventory"></div></section></div></main><script type="module" src="/js/admin.mjs"></script></body></html>

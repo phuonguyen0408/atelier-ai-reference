@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+__pycache__/
+weights/
+*.safetensors
+*.onnx
+uploads/
+outputs/
+# User-downloaded research repositories; keep only index and placeholders.
+references/*/*
+!references/*/.gitkeep
+
+data/
+vton-env/     
+test-assets/
+vton-service.log
+*.log  .env.example
