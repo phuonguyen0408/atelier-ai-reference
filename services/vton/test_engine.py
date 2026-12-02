@@ -8,10 +8,10 @@ from unittest.mock import MagicMock, patch
 import pytest
 from PIL import Image
 
-from checkpoint import inspect_checkpoint, PUBLISHED_SHA256
-from engine import Engine, decode_image, letterbox, condition_tensor, sample
-from network import TryOnFlow
-from pose import pose_map
+from .checkpoint import inspect_checkpoint, PUBLISHED_SHA256
+from .engine import Engine, decode_image, letterbox, condition_tensor, sample
+from .network import TryOnFlow
+from .pose import pose_map
 
 # ============ B1.1: Checkpoint Validation ============
 
@@ -59,7 +59,7 @@ class TestImageDecoding:
         uri = f"data:image/png;base64,{payload}"
 
         result = decode_image(uri)
-        assert result.format == "RGB"
+        assert result.mode == "RGB"
         assert result.size[0] <= 864
 
     def test_decode_image_invalid_format(self):
@@ -144,7 +144,8 @@ class TestNetworkArchitecture:
         """TryOnFlow accepts correct tensor dimensions."""
         import torch
 
-        model = TryOnFlow(size=1280, count=10, axes=(16, 56, 56))
+        with torch.device('meta'):
+            model = TryOnFlow(size=1280, count=10, axes=(16, 56, 56))
         assert model.patch == 12
         assert model.axes == (16, 56, 56)
 
@@ -152,19 +153,31 @@ class TestNetworkArchitecture:
         """Generate produces correct output dimensions."""
         import torch
 
-        model = TryOnFlow()
+        model = TryOnFlow(size=32, count=2, axes=(4,6,6), depths=(1,1,1))
         batch = 1
-        noise = torch.randn(batch, 3, 576, 864)
-        person = torch.randn(batch, 4, 576, 864)
-        garment = torch.randn(batch, 4, 576, 864)
+        noise = torch.randn(batch, 3, 48, 24)
+        person = torch.randn(batch, 4, 48, 24)
+        garment = torch.randn(batch, 4, 48, 24)
         category = torch.tensor([1])  # tops
         time = torch.tensor([0.5])
 
         with torch.no_grad():
             output = model(noise, person, garment, category, time)
 
-        assert output.shape == (batch, 3, 576, 864)
+        assert output.shape == (batch, 3, 48, 24)
         assert torch.isfinite(output).all()
+
+    def test_sampler_integrates_constant_velocity(self, monkeypatch):
+        import torch
+        person = torch.zeros(1, 4, 24, 24)
+        monkeypatch.setattr(torch, 'randn_like', lambda value: torch.zeros_like(value))
+        calls = []
+        def velocity(noise, body, garment, category, time):
+            calls.append(time.item())
+            return torch.ones_like(noise)
+        output = sample(velocity, person, person, 1, steps=3)
+        assert torch.allclose(output, torch.ones_like(output))
+        assert len(calls) == 5  # CFG has two passes, except for the final step.
 
 
 # ============ B1.4: Error Handling ============
@@ -175,7 +188,7 @@ class TestErrorHandling:
 
     def test_invalid_category(self):
         """Reject unsupported clothing categories."""
-        from engine import LABELS
+        from .engine import LABELS
 
         assert "tops" in LABELS
         assert "bottoms" in LABELS
@@ -186,14 +199,15 @@ class TestErrorHandling:
 
     def test_pose_detection_error_message_vietnamese(self):
         """Pose errors report in Vietnamese."""
-        from pose import pose_map
+        from .pose import pose_map
+        import numpy as np
 
         # Mock ONNX session that returns insufficient keypoints
         mock_session = MagicMock()
-        mock_session.get_inputs.return_value = [MagicMock(shape=[1, 384, 288])]
+        mock_session.get_inputs.return_value = [MagicMock(shape=[1, 3, 384, 288])]
         mock_session.run.return_value = (
-            [[0.1] * 133],  # hx: low confidence
-            [[0.1] * 133],  # hy: low confidence
+            np.zeros((1,133,576),dtype='float32'),
+            np.zeros((1,133,768),dtype='float32'),
         )
 
         img = Image.new("RGB", (640, 480), color="red")

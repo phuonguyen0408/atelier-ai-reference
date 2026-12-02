@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env server/index.mjs",
     "start": "node --env-file-if-exists=.env server/index.mjs",
+    "dev:vton": "node --env-file-if-exists=.env scripts/run-vton.mjs",
+    "dev:all": "node --env-file-if-exists=.env scripts/dev.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser-smoke.mjs",
     "check:gemini": "node --env-file-if-exists=.env scripts/check-gemini.mjs"

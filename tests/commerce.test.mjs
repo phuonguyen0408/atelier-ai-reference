@@ -3,6 +3,21 @@ import assert from 'node:assert/strict';
 import {checkout} from '../server/checkout.mjs';
 import {changeCart, readState, total} from '../public/js/state.mjs';
 import {filterProducts} from '../public/js/storefront.mjs';
+import {products, getProduct} from '../public/js/catalog.mjs';
+import {productArtwork} from '../public/js/product-art.mjs';
+
+test('catalog artwork remains tied to products after catalog expansion', () => {
+  assert.deepEqual(productArtwork(getProduct('c01')).tile, {column:1, row:1});
+  assert.deepEqual(productArtwork(getProduct('c02')).tile, {column:2, row:1});
+  assert.deepEqual(productArtwork(getProduct('c03')).tile, {column:3, row:1});
+  assert.deepEqual(productArtwork(getProduct('n03')).tile, {column:2, row:0});
+  for (const product of products.filter(item => item.category === 'clothing')) {
+    assert.ok(productArtwork(product), product.id + ' needs clothing artwork');
+  }
+  assert.equal(productArtwork({imageIndex:20}), null);
+  assert.equal(productArtwork({imageIndex:null}), null);
+  assert.equal(productArtwork(getProduct('r03')), null);
+});
 
 test('checkout recalculates price and rejects combined quantities over stock', () => {
   const order = checkout([

@@ -40,7 +40,12 @@ const inventory = [
  {id:'c06',name:'Silk Elegance',category:'clothing',price:1150000,description:'Áo lụa tuyết tích từ silk nguyên chất. Mềm mại, có độ bóng tự nhiên, phù hợp với tiệc.',tags:['tiệc','sang trọng','hẹn hò','thanh lịch'],color:'#8b7d6b',vtonCategory:'tops',sizes:['S','M','L'],model:null},
  {id:'c07',name:'Casual Canvas',category:'clothing',price:480000,description:'Quần short canvas khaki giản dị. Phù hợp cho mùa hè, dạo phố, hoặc du lịch.',tags:['casual','hằng ngày','mùa hè','thể thao'],color:'#c9a876',vtonCategory:'bottoms',sizes:['S','M','L','XL'],model:null}
 ];
-export const products = inventory.map((product, imageIndex) => {
+// The original contact sheet has eight fixed tiles; catalog ordering is unrelated.
+// Contact sheet tile 2 shows a sun pendant (Soleil), not the round pendant on Lune.
+const originalArtwork = {r01:0, r02:1, n03:2, b01:3, e01:4, c01:5, c02:6, c03:7};
+const garmentImages = {c04:'/images/products/c04.jpg', c05:'/images/products/c05.jpg',
+  c06:'/images/products/c06.jpg', c07:'/images/products/c07.jpg'};
+export const products = inventory.map(product => {
   const {stock, sizes, ...details} = merchandise[product.id];
   const variants = sizes.map((size, index) => ({
     id: String(index + 1),
@@ -48,7 +53,8 @@ export const products = inventory.map((product, imageIndex) => {
     size,
     stock: stock[index],
   }));
-  return {...product, ...details, sizes, variants, imageIndex};
+  return {...product, ...details, sizes, variants,
+    imageIndex:originalArtwork[product.id] ?? null, image:garmentImages[product.id] ?? null};
 });
 export const getProduct = id => products.find(p=>p.id===id);
 export const money = n => new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND'}).format(n);

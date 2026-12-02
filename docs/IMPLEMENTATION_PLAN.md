@@ -20,4 +20,20 @@ Giai đoạn 1 là phần tiếp theo theo thứ tự. Quyền tài sản, weigh
 
 ## Trạng thái hiện tại
 
+01/12/2026 — sửa direct pixel leakage ở Photo: source-core opaque, binary sampling và source-aware dress union đã có/kiểm thử MPS. **Chưa hoàn thành chất lượng áo/outfit**: raw model sinh cạp/dải đỏ, stage sau giữ lỗi stage đầu. Không blank RGB mặc định vì hai trial gây jumpsuit/tất trắng. Cần đúng ảnh trắng/garden và benchmark semantic masks + phương pháp outfit nhất quán trước khi đóng nghiệm thu; không thêm model/train/provider tự động. [CLOTHING_REPLACEMENT_FIX](CLOTHING_REPLACEMENT_FIX.md).
+
+01/12/2026 — Photo Jewelry riêng có bốn adapter IMAGE, năm GLB, export/gallery và kiểm thử thực. Dừng nghiệm thu thủ công, không coi landmark/render PASS là chất lượng đạt. Necklace còn cứng/hở đầu, wrist depth và hair occlusion còn hạn chế; xem [PHOTO_JEWELRY_ACCEPTANCE](PHOTO_JEWELRY_ACCEPTANCE.md). Clothing pipeline giữ nguyên trong tác vụ.
+
+30/11/2026 — điều tra mảng trắng one-piece: chờ đúng đường dẫn ảnh người garden/garment/kết quả để xác định stage trước khi sửa. Không nới mask hoặc đổi model theo mô tả. Công cụ phân tích trace đã có; chưa chạy hồi quy GPU mới hoặc nghiệm thu ca này. Xem [ONE_PIECE_LEAKAGE_INVESTIGATION](ONE_PIECE_LEAKAGE_INVESTIGATION.md).
+
+30/11/2026, yêu cầu mới nhất: milestone Photo ba nhóm áo/quần/đầm đã triển khai UI/API và mask one-pieces riêng, bổ sung kiểm tra khe hai chân trước/sau inference. Đầm v2 đạt trên fixture; chất lượng phối hai món vẫn FAIL eo ở cả hai thứ tự, không đóng nghiệm thu chung. Model/steps giữ nguyên; phương án thay thế và số đo nằm trong [PHOTO_CATEGORIES_ACCEPTANCE](PHOTO_CATEGORIES_ACCEPTANCE.md). Dừng cho người dùng kiểm ảnh thật, không mở rộng model/train/provider tự động.
+
+30/11/2026: milestone hiện tại là Photo Try-On áo/quần optional theo yêu cầu mới. Giao diện/API/mask và kiểm thử chức năng đã có; nghiệm thu ảnh chỉ áo, chỉ quần và hai thứ tự outfit bằng GPU thật được ghi riêng trong [báo cáo](PHOTO_OUTFIT_ACCEPTANCE.md). Không commit/push; không thay Live Camera, Stylist hoặc commerce ngoài điểm đồng bộ lựa chọn Photo.
+
+Kết quả: chức năng PASS, hình ảnh Outfit chưa đạt (còn dải vải eo). Không đóng cổng nghiệm thu thị giác bằng kết quả API. Chưa chọn được thứ tự đạt đầy đủ; quần→áo là default thử nghiệm có lỗi nhỏ hơn. Cần giải quyết lỗi sinh thêm/giữ lại vải ở vùng tiếp giáp trước khi coi tính năng hoàn tất về chất lượng.
+
+29/11/2026: đã xử lý lỗi ảnh sau khi mở rộng catalog: ánh xạ ảnh theo ID, bổ sung bốn ảnh quần áo minh họa và thống nhất nguồn ảnh giữa storefront/VTON. Còn thiếu ảnh riêng cho các trang sức mở rộng; hiển thị trạng thái đang cập nhật.
+
+Cập nhật 29/11/2026: setup Photo VTON local trên Mac M5 đã hoàn tất. Checkpoint đã tải có đồng ý, checksum/strict load đã qua, MPS hoạt động, hai dịch vụ local đã kết nối. Một fixture tops qua web đã sinh ảnh mới sau 159,54 giây và được mở kiểm tra. Tiếp theo nghiệm thu ảnh người dùng và chất lượng ba nhóm quần áo; không mở rộng sang huấn luyện hoặc migration frontend. Xem [setup](../services/vton/README.md).
+
 Cửa hàng, Stylist demo và AR demo đã qua browser smoke test. Hạng mục đang mở gồm Gemini với khóa đã nhập local, Photo VTON thật, hiệu chỉnh và benchmark camera trên thiết bị, dữ liệu/admin và kiểm thử trước khi công bố. [Tiến độ](PROGRESS.md) · [Giới hạn](KNOWN_ISSUES.md)

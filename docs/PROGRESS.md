@@ -1,5 +1,57 @@
 # Tiến độ Atelier AI
 
+## Pixel vải gốc / Photo Clothing · 01/12/2026
+
+Tách support sampling binary khỏi feather cuối, ép vải nguồn opaque và bổ sung source appearance union cho đầm. Không dùng hai thử nghiệm blank RGB vì sinh jumpsuit/tất trắng; giữ context segmentation-free. MPS 30 bước: đầm 157.873 s đạt quan sát fixture; quần hai ống (reuse stage đầu đã xác minh inputs/masks giống chỉ-quần); **áo/outfit vẫn FAIL cạp/dải đỏ trong raw**, outfit 306.525 s. 825 pixel đỏ eo không trùng nguyên nguồn: 419 được stage quần sinh rồi giữ, 406 ở full-alpha áo. Node 74 pass, Python 54 pass/2 skip, browser desktop/mobile-width pass; không nghiệm thu ảnh trắng/garden do thiếu file. Web 3000/service 8001 đã bật/ready. [Báo cáo, ảnh và giới hạn](CLOTHING_REPLACEMENT_FIX.md). Không commit/push.
+
+## Photo Jewelry độc lập · 01/12/2026
+
+Ba tab quần áo/trang sức/camera. Thêm jewelry-photo.mjs và helper geometry/runtime; IMAGE/GLB thực cho bốn nhóm, năm SKU hiệu chỉnh. PNG/gallery/cache/EXIF/errors qua; Node 74 pass, Python clothing 45 pass/2 skip; Chrome desktop/mobile-width và Live 3D fixture qua. **Chưa đạt chân thực**: necklace cứng/hở, cổ tay giơ reject do depth, chưa hair/cloth occlusion; bộ ảnh góc/ảnh thật còn chờ nghiệm thu. [Ảnh/thời gian/báo cáo](PHOTO_JEWELRY_ACCEPTANCE.md). Không commit/push.
+
+## Điều tra one-piece còn vải trắng · 30/11/2026
+
+Chưa có đúng ảnh người mặc trắng trong vườn/garment/kết quả lỗi để xác nhận nguyên nhân. Luồng local dress là một lượt one-pieces=3, nhưng mask Atelier áp dụng trong sampling và composite nên raw trước composite chưa phải đối chứng không mask. Không sửa engine theo phỏng đoán. Thêm script phân tích trace, crop hai hông 100%; đối chiếu hai trace lịch sử, không coi là before/after sửa mới. Node 65 pass, Python 45 pass/2 skip; không inference/browser/device mới. [Báo cáo và đầu vào còn thiếu](ONE_PIECE_LEAKAGE_INVESTIGATION.md). Không commit/push.
+
+## Photo áo/quần/đầm · 30/11/2026 — cập nhật mới nhất
+
+Ba dropdown optional theo vtonCategory, đầm loại trừ separates; Node/FastAPI nhận dress riêng và một lượt one-pieces có mask độc lập. UI/API 65 Node + 45 Python pass/2 skip, browser audit c02/c06/c03 đúng byte/crop, desktop/mobile-width hồi quy. 5 lượt sampling mới: quần riêng vẫn có hai ống; đảo áo→quần vẫn FAIL eo. Đầm v1 còn jeans ngoài mask; sửa hông/gấu, v2 153,042 s đã mở và đạt trên fixture tổng hợp. **Outfit vẫn chưa đạt chất lượng**, chưa tái hiện ca quần→váy của người dùng do thiếu file gốc. Web/service đã nạp lại, health inference_ready true; dừng nghiệm thu ảnh thật, không commit/push. [Báo cáo và ảnh](PHOTO_CATEGORIES_ACCEPTANCE.md).
+
+## Sửa phân vùng phối áo/quần · 30/11/2026
+
+Tái hiện guard overlap trên fixture người mặc áo/quần cùng tông: mask GrabCut giao 38,43%, bị chặn trước inference. Bắt request thật browser→Node→upstream xác nhận c06 Silk Elegance và c03 Everyday Tailor đúng byte/crop. Đã bổ sung phân quyền foreground chung theo pose/lõi thân/chân và eo, giữ validation diện tích/overlap, thêm kiểm tra lan nền và lỗi cụ thể. Node 65 pass, Python 38 pass/2 skip; browser audit và hồi quy chức năng pass. GPU và đánh giá thị giác được ghi riêng trong [báo cáo sửa lỗi](OUTFIT_REGION_FIX.md); không coi unit hoặc trả PNG là nghiệm thu ảnh. Không sửa source Camera/Stylist/commerce, không commit/push.
+
+## Làm rõ lỗi ảnh người · 30/11/2026
+
+Ảnh chụp màn hình người dùng cho thấy guard overlap trả “Không tách rõ hai vùng vải” nhưng hướng dẫn cũ gây hiểu nhầm cần upload lại ảnh áo/quần sản phẩm. Sửa thông báo để chỉ rõ ảnh người ở mục “Ảnh của bạn” và hướng dẫn rõ eo/tay/chân. Giữ nguyên guard/mask, không bỏ kiểm tra hoặc coi ảnh lỗi là kết quả. Chưa có ảnh người gốc để tái hiện nguyên nhân cụ thể; không lưu/upload lại ảnh cá nhân. Node 65 pass, Python 29 pass/2 skip; browser hồi quy riêng. Đây là sửa thông báo, không phải cải thiện chất lượng hoặc nghiệm thu Outfit.
+
+## Photo áo/quần độc lập · 30/11/2026
+
+**Cập nhật cuối:** 65 test Node, 28 test Python pass + 2 skip; browser và 3D fixture pass (3D chạy khi GPU rảnh). Đã chạy GPU đủ chỉ áo/chỉ quần/hai thứ tự, mở cả bốn ảnh; ngoài mask, ROI mặt/tóc/nền và pixel món đầu bảo toàn 0 thay đổi. Chỉ quần đạt trên fixture; chỉ áo PARTIAL và hai outfit FAIL do chi tiết/dải vải ở eo. **Chưa nghiệm thu ảnh Outfit**, mặc định quần→áo chỉ là lựa chọn thử nghiệm. Node/Python đang chạy local để người dùng test. Không commit/push. [Báo cáo đầy đủ](PHOTO_OUTFIT_ACCEPTANCE.md).
+
+- Một Photo form với hai dropdown optional, filter tops/bottoms, preview và replacement upload riêng, ít nhất một món; một ảnh người/nút submit/kết quả cuối. Đổi một món giữ nguyên món kia, thay input hủy kết quả cũ, lưu đúng các product ID đã chọn.
+- Cùng `/api/vton` và `/try-on`; validate ID/category/ảnh độc lập. Decode cả hai trước khi chạy model, một lock cho cả outfit, không trả ảnh lượt đầu nếu lượt sau lỗi. Legacy client vẫn dùng endpoint cũ, không thêm chế độ Single/Outfit trong UI.
+- Mask giải phẫu riêng theo DWPose; khóa context trong sampling và composite cuối theo vùng, PNG để tránh nén lại vùng giữ. Đang đánh giá cả hai thứ tự, không cắt đôi ảnh.
+- Node 65 pass, Python 26 pass + 2 integration skip, browser chức năng qua. 3D mở rộng timeout khi chạy cạnh benchmark GPU và sẽ kiểm tra riêng lúc GPU rảnh. Không có kiểm chứng webcam hoặc mobile thật mới.
+- Bản mask đầu đã thấy còn cổ/vai áo cũ và ghi FAIL. Bản chỉnh lại chỉ áo mất 167,212 giây, đã mở ảnh thấy áo đỏ được thay hết bằng T-shirt kem trên fixture; vùng quần theo mask và ngoài mask 0 pixel thay đổi. Các case còn lại đang nghiệm thu, xem [báo cáo](PHOTO_OUTFIT_ACCEPTANCE.md).
+
+## Sửa ảnh catalog/phòng thử · 29/11/2026
+
+- Nguyên nhân: danh mục tăng 27 món nhưng imageIndex vẫn gán bằng index mảng trong khi contact sheet chỉ có 8 ô; quần áo trỏ ra ngoài ảnh. Sửa mapping tám ảnh gốc theo ID, thêm ảnh riêng cho c04–c07 bằng ImageGen. Đủ bảy món quần áo có ảnh minh họa.
+- Storefront/detail và photo form dùng chung descriptor ảnh. Nếu không có ảnh hợp lệ, hiện thông báo; VTON yêu cầu upload ảnh áo thay thế thay vì crop vùng trống. Giữ ID/giá/tồn kho và contract VTON.
+- `npm test`: 63/63 pass. Browser kiểm tra pixel/crop của cả bảy ảnh, hai trang quần áo ở desktop/mobile-width và payload form mặc định cho c01 (sprite), c04 (ảnh riêng), không gọi GPU trong fixture. Xem [test report](TEST_REPORT.md).
+- Nguồn/giới hạn ảnh: [asset guide](ASSET_GUIDE.md). Các trang sức chưa có ảnh riêng còn hiển thị đang cập nhật; không giả ảnh riêng bằng cách dùng nhầm sản phẩm khác.
+
+## Thiết lập Photo VTON trên Mac · 29/11/2026
+
+- Cài Python 3.11.14 riêng, dependencies trong `.venv/`, công cụ uv 0.9.13 trong `.tools/`; không thay hệ thống. Node 22.23.5, Mac M5/24 GB, PyTorch 2.6.0/MPS.
+- Tải checkpoint FASHN 1.943.668.048 byte và DWPose 134.399.116 byte sau khi người dùng đồng ý. SHA-256 khớp, preflight 366 tensor và strict load model thành công. Health local `inference_ready: true`; phép tính MPS thực thành công.
+- Thêm `npm run dev:vton`, nạp `.env` từ gốc và bind loopback 8001; cấu hình Node proxy local, Gemini để trống. Chặn cấu hình bước ngoài 1–50 và báo lỗi khi thiết bị MPS không có.
+- Sửa package/import các test Python, thay forward test kích thước đầy đủ bằng network nhỏ, kiểm tra kiến trúc mặc định bằng meta để không cấp phát hàng GB trong unit test.
+- Sửa proxy VTON: native fetch trong lượt thử đầu timeout header sau 301 giây dù deadline cao hơn. HTTP client Node giờ dùng deadline toàn response theo cấu hình, giới hạn response 7 MB, có test delay/timeout/response quá lớn. Chọn bfloat16 local sau kiểm tra phép toán MPS, thêm log thời gian từng bước không chứa ảnh.
+- `npm test`: 62/62 pass. Python: 18 pass, 2 integration skip vì không bật biến môi trường integration. Browser Chrome 158.0.8127.37: desktop/mobile-width pass. Các fixture browser không xác minh webcam thật hay chất lượng inference.
+- Lệnh khởi động, phiên bản, giới hạn và provenance: [setup VTON](../services/vton/README.md). Các ghi chú 501/chờ triển khai bên dưới là lịch sử trước lần setup này.
+- Inference thật qua Node → Python → MPS/bfloat16/30 bước đã trả JPEG mới 576×384, 70.226 byte sau 159,54 giây. Đã mở ảnh và thấy áo đen đổi thành sơ mi kem trên fixture editorial/catalog do dự án tạo. Một fixture tops đã kiểm tra, chưa nghiệm thu ảnh cá nhân hoặc ba nhóm quần áo. Xem [test report](TEST_REPORT.md).
+
 ## M0 hoàn thành · 28/11/2026
 
 - Kiểm kê tám ZIP, ghi commit, file triển khai, thuật toán, giới hạn và tình trạng license cho từng nguồn.

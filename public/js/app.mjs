@@ -2,6 +2,7 @@ import {cartKey, categories, getCartLine, getProduct, getVariant, products, mone
 import {readState, changeCart, addFitting, total} from './state.mjs';
 import {setupMirror} from './mirror.mjs';
 import {setupPhotoFitting} from './photo.mjs';
+import {setupJewelryPhoto} from './jewelry-photo.mjs';
 import {escape} from './storefront.mjs';
 import {setupShop} from './shop.mjs';
 import {setupStylist} from './stylist.mjs';
@@ -65,12 +66,7 @@ function renderState() {
     escape(getProduct(id).name) + '</button><button class="secondary" data-remove="' + id +
     '" aria-label="Xóa ' + escape(getProduct(id).name) + ' khỏi phòng thử">×</button></div>'
   ).join('') || '<p class="muted">Chưa có sản phẩm trong phòng thử.</p>';
-  const photoProduct = byId('photo-product');
-  const previous = photoProduct.value;
-  photoProduct.innerHTML = state.fitting.map(getProduct).filter(product => product.vtonCategory).map(product =>
-    '<option value="' + product.id + '">' + escape(product.name) + '</option>'
-  ).join('') || '<option value="">Thêm quần áo vào phòng thử trước</option>';
-  if ([...photoProduct.options].some(option => option.value === previous)) photoProduct.value = previous;
+  photo.syncCatalog();
   mirror.syncSelection();
   const product = current();
   byId('active-product').textContent = product ?
@@ -94,7 +90,7 @@ function addTryOn(id) {
   active = state.fitting.indexOf(id);
   persist();
   showMode(product.model ? 'live' : 'photo');
-  if (product.vtonCategory) byId('photo-product').value = id;
+  photo.selectProduct(id);
   location.hash = 'fitting';
   notify('Đã chọn ' + product.name + ' trong phòng thử.');
 }
@@ -122,13 +118,14 @@ const mirror = setupMirror({
 });
 
 function showMode(mode) {
-  for (const id of ['photo', 'live']) byId(id).hidden = id !== mode;
+  for (const id of ['photo', 'jewelry-photo', 'live']) byId(id).hidden = id !== mode;
   document.querySelectorAll('[data-mode]').forEach(button => {
     button.classList.toggle('active', button.dataset.mode === mode);
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   });
-  if (mode === 'photo') mirror.leave();
-  else mirror.enter();
+  if (mode === 'live') mirror.enter();
+  else mirror.leave();
+  if (mode !== 'jewelry-photo') jewelryPhoto.leave();
 }
 
 const shop = setupShop(state, {addCart, addTryOn, notify, persist});
@@ -141,6 +138,7 @@ document.addEventListener('click', event => {
   if (fit) {
     addFitting(state, fit);
     persist();
+    photo.selectProduct(fit);
     notify('Đã thêm vào phòng thử.');
   }
   if (delta && changeCart(state, id, Number(delta))) persist();
@@ -216,7 +214,8 @@ setupStylist({
   },
 });
 
-setupPhotoFitting(request);
+const photo = setupPhotoFitting(request);
+const jewelryPhoto = setupJewelryPhoto();
 
 let pendingOrder;
 try {pendingOrder=JSON.parse(sessionStorage.getItem('atelier-pending-order'));}catch{}
@@ -249,7 +248,8 @@ byId('checkout').onclick = async event => {
 };
 
 window.addEventListener('pagehide', () => mirror.leave());
+window.addEventListener('pagehide', () => jewelryPhoto.dispose());
 window.addEventListener('hashchange', () => {
-  if (location.hash !== '#fitting') mirror.leave();
+  if (location.hash !== '#fitting') {mirror.leave();jewelryPhoto.leave();}
 });
 renderState();

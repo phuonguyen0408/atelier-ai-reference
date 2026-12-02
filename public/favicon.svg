@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Atelier AI</title>
+  <rect width="64" height="64" rx="15" fill="#231f1c"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#c6a165" stroke-width="1.5"/>
+  <path d="M18 45v-2h4l9-25h3l10 25h3v2H34v-2h4l-2.2-6H26l-2.1 6H28v2Zm9-11h7.7L30.8 23Z" fill="#e8cf9c" fill-rule="evenodd"/>
+</svg>
