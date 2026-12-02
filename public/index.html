@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelier AI | Trang sức &amp; thời trang</title><meta name="description" content="Khám phá trang sức, thời trang và phòng thử đồ Atelier AI."><link rel="stylesheet" href="/style.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelier AI | Trang sức &amp; thời trang</title><meta name="description" content="Khám phá trang sức, thời trang và phòng thử đồ Atelier AI."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
 
 <a class="skip-link" href="#shop">Đến bộ sưu tập</a>
 <header class="site-header">
@@ -127,22 +127,38 @@
   <p class="muted">Thêm món từ bộ sưu tập, giỏ hàng hoặc Stylist để thử trong cùng một phòng.</p>
   <div id="fitting-list" class="chips"></div>
   <div class="tabs" aria-label="Chế độ phòng thử">
-    <button type="button" data-mode="photo" class="active" aria-pressed="true">Thử bằng ảnh</button>
-    <button type="button" data-mode="live" aria-pressed="false">Camera realtime</button>
+    <button type="button" data-mode="photo" class="active" aria-pressed="true">Ảnh · Quần áo</button>
+    <button type="button" data-mode="jewelry-photo" aria-pressed="false">Ảnh · Trang sức</button>
+    <button type="button" data-mode="live" aria-pressed="false">Camera trực tiếp</button>
   </div>
   <div id="photo" class="panel">
     <h3>Thử thời trang bằng ảnh</h3>
-    <p class="muted">Chọn ảnh một người đứng giữa khung. Phòng thử sẽ dùng ảnh sản phẩm trong bộ sưu tập. Bạn cũng có thể chọn ảnh riêng của món đồ đặt trên nền trống.</p>
+    <p class="muted">Chọn áo, quần, cả hai hoặc một đầm/váy liền và ảnh người đứng thẳng, nhìn chính diện. Khi thử quần, ảnh cần thấy cả đầu gối và cổ chân. Ảnh món đồ lấy từ catalog hoặc ảnh riêng trên nền trống.</p>
     <form id="photo-form">
-      <label>Sản phẩm quần áo<select id="photo-product" required></select></label>
+      <label>Ảnh của bạn<input id="person" type="file" accept="image/jpeg,image/png,image/webp" required></label>
       <div class="fields">
-        <label>Ảnh của bạn<input id="person" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-        <label>Ảnh quần áo thay thế (tùy chọn)<input id="garment" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="photo-slot">
+          <label>Chọn áo<select id="photo-top"><option value="">Không chọn</option></select></label>
+          <label>Ảnh áo thay thế (tùy chọn)<input id="top-garment" type="file" accept="image/jpeg,image/png,image/webp" disabled></label>
+          <figure id="top-preview" hidden><img id="top-preview-image" alt="Áo đã chọn"><figcaption id="top-preview-caption"></figcaption></figure>
+        </div>
+        <div class="photo-slot">
+          <label>Chọn quần<select id="photo-bottom"><option value="">Không chọn</option></select></label>
+          <label>Ảnh quần thay thế (tùy chọn)<input id="bottom-garment" type="file" accept="image/jpeg,image/png,image/webp" disabled></label>
+          <figure id="bottom-preview" hidden><img id="bottom-preview-image" alt="Quần đã chọn"><figcaption id="bottom-preview-caption"></figcaption></figure>
+        </div>
       </div>
+      <div class="photo-slot">
+        <label>Chọn đầm/váy liền<select id="photo-dress"><option value="">Không chọn</option></select></label>
+        <label>Ảnh đầm thay thế (tùy chọn)<input id="dress-garment" type="file" accept="image/jpeg,image/png,image/webp" disabled></label>
+        <figure id="dress-preview" hidden><img id="dress-preview-image" alt="Đầm đã chọn"><figcaption id="dress-preview-caption"></figcaption></figure>
+      </div>
+      <p>Chọn áo, quần hoặc cả hai. Chọn đầm/váy liền sẽ bỏ lựa chọn áo và quần.</p>
       <label class="check"><input type="checkbox" name="consent" required> Tôi có quyền sử dụng ảnh và đồng ý gửi ảnh đến dịch vụ xử lý.</label>
-      <button type="submit">Tạo ảnh thử đồ</button>
+      <button type="submit">Thử trang phục</button>
     </form>
     <p id="photo-status" role="status"></p>
+    <p class="muted">Kết quả đang thử nghiệm. Kiểm tra kỹ cổ áo, eo và viền trang phục trước khi lưu. Tóc dài phủ áo, váy, đồ rộng và tay bắt chéo có thể chưa chính xác.</p>
     <div class="photo-comparison">
       <figure id="before-figure" hidden><img id="photo-before" alt="Ảnh gốc đã chọn"><figcaption>Ảnh gốc</figcaption></figure>
       <figure id="result-figure" hidden><img id="photo-result" alt="Ảnh quần áo sau khi thử" hidden><figcaption>Ảnh thử đồ</figcaption></figure>
@@ -152,6 +168,50 @@
       <button id="photo-save" type="button" class="secondary" hidden>Lưu ảnh thử vào thư viện</button>
       <button id="photo-clear" class="secondary" type="button" hidden>Xóa ảnh khỏi phòng thử</button>
     </div>
+  </div>
+  <div id="jewelry-photo" class="panel" hidden>
+    <h3>Thử trang sức bằng ảnh</h3>
+    <p class="muted">Chọn ảnh rõ tay hoặc chân dung và một món trang sức. Ảnh xử lý trên thiết bị, không bật camera, không gửi đến FASHN. Lần đầu cần mạng để tải MediaPipe và thư viện 3D.</p>
+    <form id="jewelry-photo-form">
+      <label>Ảnh JPG, PNG hoặc WebP · tối đa 5 MB<input id="jewelry-person" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+      <div class="fields">
+        <label>Loại trang sức<select id="jewelry-category"></select></label>
+        <label>Sản phẩm<select id="jewelry-product" required></select></label>
+      </div>
+      <figure id="jewelry-preview" hidden><canvas id="jewelry-product-art" aria-label="Ảnh minh họa sản phẩm"></canvas><figcaption id="jewelry-preview-name"></figcaption></figure>
+      <p class="muted">Hiện hiệu chỉnh 5 mẫu demo: Auréole, Éclat, Sol, Lune, Perle. Các SKU khác dùng GLB tạm chung nên chưa cho thử bằng ảnh.</p>
+      <div id="jewelry-hand-options" class="fields">
+        <label>Tay cần thử<select id="jewelry-hand"><option value="left-image">Tay bên trái ảnh (hoặc tay duy nhất)</option><option value="right-image">Tay bên phải ảnh (hoặc tay duy nhất)</option></select></label>
+        <label id="jewelry-finger-field">Ngón tay<select id="jewelry-finger"><option value="ring">Áp út</option><option value="index">Trỏ</option><option value="middle">Giữa</option><option value="pinky">Út</option><option value="thumb">Cái</option></select></label>
+        <label>Mặt tay hướng về ảnh<select id="jewelry-surface"><option value="back">Mu bàn tay</option><option value="palm">Lòng bàn tay</option></select></label>
+      </div>
+      <div id="jewelry-neck-options" hidden><label class="check"><input id="jewelry-clear-neck" type="checkbox"> Tôi xác nhận vùng cổ và đường dây đang nhìn thấy, không bị tóc hoặc áo che.</label><p class="muted">Chưa tách tóc/vải. Nếu đường dây bị che, hãy dùng ảnh khác; không dựng xuyên tóc hoặc áo.</p></div>
+      <div id="jewelry-ear-options" hidden>
+        <p>MediaPipe không xác định chính xác dái tai hoặc tóc che tai. Chọn tai nhìn thấy và đánh dấu trực tiếp dái tai trên ảnh gốc. “Trái/phải” theo phía ảnh, không theo cơ thể.</p>
+        <div class="fields">
+          <label>Tai đang nhìn thấy<select id="jewelry-ears"><option value="both">Cả hai tai</option><option value="left">Chỉ bên trái ảnh</option><option value="right">Chỉ bên phải ảnh</option></select></label>
+          <label>Điểm sắp đánh dấu<select id="jewelry-mark-side"><option value="left">Dái tai bên trái ảnh</option><option value="right">Dái tai bên phải ảnh</option></select></label>
+        </div>
+        <details><summary>Đặt điểm bằng bàn phím (phần trăm ảnh)</summary><div class="fields">
+          <label>X (%)<input id="jewelry-anchor-x" type="number" min="0" max="100" step="0.1" value="50"></label>
+          <label>Y (%)<input id="jewelry-anchor-y" type="number" min="0" max="100" step="0.1" value="50"></label>
+        </div><button id="jewelry-anchor-set" type="button" class="secondary">Đánh dấu tọa độ</button></details>
+        <p class="muted">Không chọn tai bị tóc che hoặc ngoài ảnh. Không tự xóa trang sức đã có trong ảnh.</p>
+      </div>
+      <button id="jewelry-try" type="submit">Thử trang sức</button>
+    </form>
+    <p id="jewelry-status" role="status" aria-live="polite"></p>
+    <div class="photo-comparison">
+      <figure id="jewelry-before" hidden><canvas id="jewelry-source" aria-label="Ảnh gốc. Với bông tai, bấm lên dái tai nhìn thấy để đánh dấu."></canvas><figcaption>Ảnh gốc · điểm màu chỉ hỗ trợ đặt bông tai, không xuất vào kết quả</figcaption></figure>
+      <figure id="jewelry-after" hidden><img id="jewelry-result" alt="Ảnh sau khi dựng trang sức 3D demo"><figcaption>Ảnh thử trang sức · cần kiểm tra thủ công</figcaption></figure>
+    </div>
+    <details id="jewelry-timing-details" hidden><summary>Thời gian xử lý trên thiết bị</summary><ul id="jewelry-timings"></ul></details>
+    <div class="actions">
+      <a id="jewelry-download" class="button secondary" download="atelier-jewelry.png" hidden>Tải PNG</a>
+      <button id="jewelry-save" type="button" class="secondary" hidden>Lưu vào thư viện</button>
+      <button id="jewelry-clear" type="button" class="secondary">Xóa ảnh</button>
+    </div>
+    <p class="muted">Demo hình học 3D, chưa bảo đảm độ khít hoặc chân thực. Nhẫn/vòng có vật thể che khuất theo hình học; tóc, tay đè lên dây chuyền và vải chưa được phân đoạn. Mục tiêu khoảng 10 giây khi model đã tải, tùy thiết bị.</p>
   </div>
   <div id="live" class="panel" hidden>
     <div class="section-head"><h3>Gương thử đồ 3D</h3><button id="mirror-toggle" type="button" class="secondary" aria-pressed="false">Toàn màn hình</button></div>

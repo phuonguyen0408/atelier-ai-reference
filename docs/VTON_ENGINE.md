@@ -1,5 +1,7 @@
 # Photo Try-On Engine — Hardware & Licensing
 
+> Cập nhật setup 29/11/2026: máy hiện tại là Apple M5, RAM 24 GB, đã cài Python 3.11.14/PyTorch 2.6.0 và nạp checkpoint qua MPS. Lệnh chạy hiện tại và checksum nằm trong [services/vton/README.md](../services/vton/README.md). Các phần thiết kế/hardware Windows bên dưới là lịch sử và không thay thế kết quả thực nghiệm trên Mac.
+
 ## Model Family
 
 **FASHN VTON v1.5.0** (Apache-2.0 source code)

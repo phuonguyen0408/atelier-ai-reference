@@ -1,4 +1,5 @@
 import {categories, getProduct, money, products} from './catalog.mjs';
+import {productArtwork} from './product-art.mjs';
 
 const entity = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, character => entity[character]);
@@ -30,8 +31,11 @@ export function filterProducts({category, collection, query, finish, material, s
 }
 
 export function productImage(product) {
-  const column = product.imageIndex % 4;
-  const row = Math.floor(product.imageIndex / 4);
+  const artwork = productArtwork(product);
+  if (!artwork) return '<span class="product-art product-art-missing">Ảnh sản phẩm đang cập nhật</span>';
+  if (!artwork.tile) return '<img class="product-art product-photo" src="' + escape(artwork.source) +
+    '" alt="Ảnh minh họa ' + escape(product.name) + '" loading="lazy">';
+  const {column, row} = artwork.tile;
   return '<span class="product-art" role="img" aria-label="' + escape(product.description) +
     '" style="--column:' + (column * 100 / 3) + '%;--row:' + (row * 100) + '%"></span>';
 }

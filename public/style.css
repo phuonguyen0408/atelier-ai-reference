@@ -138,6 +138,11 @@ button[aria-pressed="true"]:not(.favorite), .tabs .active { border-color: var(--
   border-radius: 50%;
   font-size: 21px;
 }
+.product-photo { width: 100%; object-fit: contain; background-image: none; }
+.photo-slot { min-width: 0; display: grid; align-content: start; gap: 12px; }
+.photo-slot figure { margin: 0; }
+.photo-slot img { display: block; width: 100%; max-height: 260px; object-fit: contain; background: #f4eee6; }
+.product-art-missing { display: grid; place-items: center; padding: 16px; background-image: none; color: #533827; font-size: .875rem; text-align: center; }
 .favorite:hover { background: white; color: #533827; }
 .product-media > .favorite { position: absolute; top: 10px; right: 10px; }
 .product-copy { display: grid; align-content: start; gap: 6px; padding: 14px 2px 12px; }
@@ -147,6 +152,8 @@ button[aria-pressed="true"]:not(.favorite), .tabs .active { border-color: var(--
 .product-copy .actions { margin: 3px 0 0; }
 .product-reason { padding-top: 4px; }
 .pagination { justify-content: center; margin-top: 24px; font-size: .875rem; }
+.pagination-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pagination [aria-current="page"] { border-color: var(--accent); background: #eee4d7; color: var(--ink); }
 .empty-state { grid-column: 1 / -1; padding: 18px 0; color: var(--muted); }
 
 .studio-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -253,6 +260,9 @@ body.mirror-open { overflow: hidden; }
 .photo-comparison, .snapshots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 14px; }
 .photo-comparison figure, .snapshots figure, #snapshot-preview { min-width: 0; margin: 0; padding: 10px; border: 1px solid var(--line); }
 .photo-comparison img, #snapshot, .snapshots img { display: block; max-width: 100%; max-height: 540px; margin: 0 auto; object-fit: contain; }
+#jewelry-source { display: block; max-width: 100%; max-height: 540px; width: auto; height: auto; margin: auto; cursor: crosshair; }
+#jewelry-preview { margin: 12px 0; }
+#jewelry-product-art { display: block; max-width: 160px; max-height: 180px; width: auto; height: auto; }
 .snapshots img { width: 100%; height: 160px; background: #e6dbce; }
 figcaption { margin-top: 7px; color: var(--muted); font-size: .875rem; }
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 24px max(24px, 5vw); border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }

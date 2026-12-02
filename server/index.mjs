@@ -7,7 +7,8 @@ import {geminiConfig} from './gemini.mjs';
 import {openStore} from './store.mjs';
 import {localAdminKey, authenticated} from './admin-key.mjs';
 import {rateLimit} from './limits.mjs';
-import {imageBytes} from './photo.mjs';
+import {imageBytes, validatePhotoRequest} from './photo.mjs';
+import {postVton} from './vton-client.mjs';
 import {getProduct} from '../public/js/catalog.mjs';
 const root=fileURLToPath(new URL('../public/',import.meta.url));
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.glb':'model/gltf-binary'};
@@ -74,14 +75,11 @@ export const server=http.createServer(async(req,res)=>{
     }
     if(path==='/api/stylist'&&req.method==='POST'){const input=await body(req);refreshStock();try{return json(res,200,await recommend(input));}catch(e){return json(res,e.status??400,{error:e.message});}}
     if(path==='/api/vton'&&req.method==='POST'){
+      const input=await body(req,22_000_000);
+      const {payload, originals}=validatePhotoRequest(input,getProduct);
       if(!process.env.VTON_URL)return json(res,503,{error:'Chưa kết nối dịch vụ thử đồ bằng ảnh. Xem services/vton/README.md.'});
-      const input=await body(req,15_000_000);
-      if(input?.consent!==true)return json(res,400,{error:'Cần xác nhận quyền sử dụng và đồng ý gửi ảnh.'});
-      const p=getProduct(input.productId);
-      const person=imageBytes(input.person),garment=imageBytes(input.garment);
-      if(!p?.vtonCategory||!person||!garment)return json(res,400,{error:'Cần sản phẩm quần áo và hai ảnh PNG/JPEG/WebP hợp lệ.'});
       let upstream;
-      try {upstream=await fetch(new URL('/try-on',process.env.VTON_URL),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({person:input.person,garment:input.garment,category:p.vtonCategory}),signal:AbortSignal.timeout(Number(process.env.VTON_TIMEOUT_MS)||600000)});} catch {
+      try {upstream=await postVton(new URL('/try-on',process.env.VTON_URL),payload,{timeoutMs:Number(process.env.VTON_TIMEOUT_MS)||600000});} catch {
         return json(res,503,{error:'Chưa kết nối được dịch vụ ảnh hoặc đã quá thời gian xử lý.'});
       }
       if(upstream.status===503)return json(res,503,{error:'Dịch vụ ảnh chưa sẵn sàng. Kiểm tra checkpoint, runtime và bộ nhớ.'});
@@ -99,8 +97,10 @@ export const server=http.createServer(async(req,res)=>{
       }
       const result=await upstream.json();
       const generated=imageBytes(result?.image);
-      if(!generated||generated.equals(person)||generated.equals(garment))return json(res,502,{error:'Dịch vụ chưa trả ảnh thử mới hợp lệ.'});
-      return json(res,200,{image:result.image});
+      if(!generated||originals.some(original=>generated.equals(original)))return json(res,502,{error:'Dịch vụ chưa trả ảnh thử mới hợp lệ.'});
+      const seconds=result.inference?.seconds;
+      const warnings=Array.isArray(result.inference?.warnings)?result.inference.warnings.filter(item=>typeof item==='string').slice(0,3):[];
+      return json(res,200,{image:result.image,...(Number.isFinite(seconds)&&seconds>=0?{inference:{seconds,...(warnings.length?{warnings}:{})}}:{})});
     }
     if(path.startsWith('/api/'))return json(res,404,{error:'Không tìm thấy API.'});
     if(req.method!=='GET'&&req.method!=='HEAD')return json(res,405,{error:'Method not allowed'});

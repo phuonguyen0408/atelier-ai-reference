@@ -43,9 +43,21 @@ export function setupShop(state, {addCart, addTryOn, notify, persist}) {
       '<p class="empty-state">Chưa có sản phẩm phù hợp với lựa chọn của bạn.</p>';
     byId('catalog-pagination').innerHTML = pageCount > 1 ? [
       '<button class="secondary" type="button" data-page="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + '>Trang trước</button>',
+      '<span class="pagination-pages" aria-label="Chọn trang">' + Array.from({length:pageCount}, (_, index) => index + 1).map(number =>
+        '<button class="secondary" type="button" data-page="' + number + '"' + (number === page ? ' aria-current="page"' : '') + '>' + number + '</button>'
+      ).join('') + '</span>',
       '<span>Trang ' + page + ' / ' + pageCount + '</span>',
       '<button class="secondary" type="button" data-page="' + (page + 1) + '"' + (page === pageCount ? ' disabled' : '') + '>Trang sau</button>',
     ].join('') : '';
+  }
+
+  function scrollCollectionIntoView() {
+    const section = byId('shop');
+    const header = document.querySelector('.site-header');
+    const pinned = header && ['fixed', 'sticky'].includes(getComputedStyle(header).position);
+    const headerOffset = pinned ? header.getBoundingClientRect().height + 16 : 0;
+    const top = window.scrollY + section.getBoundingClientRect().top - headerOffset;
+    window.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
   }
 
   function chooseCollection(name) {
@@ -107,8 +119,7 @@ export function setupShop(state, {addCart, addTryOn, notify, persist}) {
     if (dataset.page) {
       page = Number(dataset.page);
       render();
-      byId('shop-title').setAttribute('tabindex', '-1');
-      byId('shop-title').focus();
+      requestAnimationFrame(scrollCollectionIntoView);
     }
     if (dataset.detail) openDetail(dataset.detail);
     if (dataset.favorite && getProduct(dataset.favorite)) {

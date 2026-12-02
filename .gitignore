@@ -3,6 +3,7 @@
 !.env.example
 node_modules/
 .venv/
+.tools/
 __pycache__/
 weights/
 *.safetensors

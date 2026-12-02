@@ -3,7 +3,7 @@
 import tempfile
 from pathlib import Path
 
-from checkpoint import PUBLISHED_SHA256, EXPECTED_SHAPES, EXPECTED_BLOCKS
+from .checkpoint import PUBLISHED_SHA256, EXPECTED_SHAPES, EXPECTED_BLOCKS
 
 
 def test_checkpoint_constants():
@@ -30,7 +30,7 @@ def test_checkpoint_constants():
 
 def test_invalid_safetensors_header():
     """Test that invalid safetensors headers are rejected."""
-    from checkpoint import inspect_checkpoint
+    from .checkpoint import inspect_checkpoint
     import sys
 
     with tempfile.NamedTemporaryFile(suffix=".safetensors", delete=False) as tmp:
